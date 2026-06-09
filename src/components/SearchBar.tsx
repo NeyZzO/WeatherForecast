@@ -22,9 +22,17 @@ export default function SearchBar({onSelectCity}: {onSelectCity: (city: City) =>
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [searchedCities, setSearchedCities] = useState<City[]>([]);
 
+  const selectCity = (city: City) => {
+    setSearchTerm('');
+    setSearchedCities([]);
+    onSelectCity(city);
+  }
+
   // Debounce (on économise les appels API !!)
   useEffect(() => {
-    if (searchTerm.trim() == "") return;
+    if (searchTerm.trim() == "") {
+      return;
+    };
 
     const delta = setTimeout(async () => {
       const res = await axios.get(
@@ -73,6 +81,7 @@ export default function SearchBar({onSelectCity}: {onSelectCity: (city: City) =>
           type="text"
           id="search-input"
           name="search-place"
+          autoComplete="off"
           placeholder="Entrez une ville..."
           className="w-full px-4 py-2 outline-none rounded-l-md focus:outline-none"
           value={searchTerm}
@@ -85,7 +94,7 @@ export default function SearchBar({onSelectCity}: {onSelectCity: (city: City) =>
       <div className={`glass-card w-full min-h-20 max-h-120 overflow-y-auto flex flex-col ${searchTerm.trim() == "" ? "hidden" : ""} ${searchedCities.length == 0 && "justify-center text-center"}`}>
         {searchedCities.length == 0 && <p className="italic text-gray-300/60">Aucun résultat</p>}
         {searchedCities.length >= 0 && searchedCities.map(city => (
-          <SearchCity {...city} key={city.id} onClick={() => onSelectCity(city)}/>
+          <SearchCity {...city} key={city.id} onClick={() => selectCity(city)}/>
         ))}
       </div>
     </div>

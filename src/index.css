@@ -10,7 +10,12 @@
 body {
   padding: 0;
   margin: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Stylé journée ensoleillée */
+  background: linear-gradient(180deg, #5097df 0%, #83b6e8 60%, #b2daf5 100%); 
+  /* Style fin de journée */
+  /* background: linear-gradient(180deg, #4b7cb2 0%, #7da1cc 50%, #e0c3b1 100%);  */
+  /* Style pluvieux/nuageux */
+  /* background: linear-gradient(180deg, #485563 0%, #29323c 100%); */
 }
 
 .glass-card {
@@ -31,9 +36,23 @@ body {
   
   /* 4. Ombre plus prononcée (indispensable en mode sombre) */
   box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .root {
   width: 100%;
   height: 100%;
+}
+
+.sidebar {
+  /* Un blanc ou un bleu très transparent */
+  background: rgba(255, 255, 255, 0.15); 
+  
+  /* L'effet magique de flou à travers la vitre */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* Pour Safari */
+  
+  /* Une fine bordure blanche subtile pour donner du relief */
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
 }
