@@ -67,14 +67,14 @@ export default function SearchBar({onSelectCity}: {onSelectCity: (city: City) =>
   }, [searchTerm]);
 
   return (
-    <div className="mt-4 flex flex-col items-center justify-center gap-2">
-      <div className="flex items-center justify-center search-bar glass-card w-fit">
+    <div className="w-full flex flex-col items-center justify-center gap-2">
+      <div className="w-full flex items-center justify-center search-bar glass-card">
         <input
           type="text"
           id="search-input"
           name="search-place"
           placeholder="Entrez une ville..."
-          className="w-100 px-4 py-2 outline-none rounded-l-md focus:outline-none"
+          className="w-full px-4 py-2 outline-none rounded-l-md focus:outline-none"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
