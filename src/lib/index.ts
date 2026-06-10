@@ -1,7 +1,7 @@
 
 
 import { fetchOpenMeteoWeather } from './open-meteo';
-import { fetchMeteoFranceWeather } from './meteo-france';
+// import { fetchMeteoFranceWeather } from './meteo-france';
 
 /**
  * Interface unifiée pour les données météorologiques.
@@ -35,9 +35,9 @@ export interface WeatherData {
  * @param {number} longitude - La longitude des coordonnées GPS.
  * @returns {Promise<WeatherData>} Une promesse qui résout vers les données météo unifiées.
  */
-export async function GetWeatherForLocation(country_code: string, latitude: number, longitude: number): Promise<WeatherData> {
-    if (country_code.toUpperCase() === 'FR') {
+export async function GetWeatherForLocation(latitude: number, longitude: number): Promise<WeatherData> {
+    /* if (country_code.toUpperCase() === 'FR') {
         return fetchMeteoFranceWeather(latitude, longitude);
-    }
+    } */
     return fetchOpenMeteoWeather(latitude, longitude);
 }

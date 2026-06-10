@@ -30,7 +30,7 @@ export async function fetchOpenMeteoWeather(latitude: number, longitude: number)
     const weatherData: WeatherData = {
       current: {
         time: new Date((Number(current.time()) + utcOffsetSeconds) * 1000),
-        temperature_2m: current.variables(0)!.value(),
+        temperature_2m: +current.variables(0)!.value().toFixed(1),
         relative_humidity_2m: current.variables(1)!.value(),
         rain: current.variables(2)!.value(),
         showers: current.variables(3)!.value(),

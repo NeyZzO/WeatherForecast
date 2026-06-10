@@ -1,6 +1,6 @@
 import SearchBar, { type City } from "./SearchBar";
 
-export default function SideBar({ selectedCity, setSelectedCity }: { selectedCity: City | null; setSelectedCity: (city: City) => void }) {
+export default function SideBar({ selectedCity, setSelectedCity }: { selectedCity?: City | null; setSelectedCity: (city: City) => void }) {
   const onSelectCity = async (city: City) => {
     setSelectedCity(city);
   }

@@ -10,7 +10,10 @@ function App() {
   return (
     <div className='flex'>
       <SideBar selectedCity={selectedCity} setSelectedCity={setSelectedCity} />
-      <WeatherData city={selectedCity} />
+      {selectedCity && <WeatherData city={selectedCity} />}
+      {!selectedCity && <div className="flex justify-center items-center w-full h-screen">
+        <p className="text-2xl text-gray-300/60">Veuillez sélectionner une ville pour afficher les données météorologiques.</p>
+      </div>}
     </div>
   )
 }
